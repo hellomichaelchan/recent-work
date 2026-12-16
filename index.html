@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Michael Chan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE   quiet, gallery-like personal portfolio; the work does the talking
+   IDEA    a studio pin-up wall: a dark room, a fixed label card on the left, the work hung edge to edge
+   PICTURE each of the seven projects gets its own generated placeholder artwork in one colour field
+   COLOUR  near-black #111 in every theme, warm white ink, soft chartreuse for the active state
+   TYPE    Hanken Grotesk 400: large for names and statements, small grey labels
+   LAYOUT  fixed sidebar + two-column masonry on a laptop; stacked header + one column on a phone */
+:root{color-scheme:dark;--bg:#111;--ink:#f1f0ec;--soft:rgba(241,240,236,.74);--mute:rgba(241,240,236,.46);--line:rgba(241,240,236,.2);--acc:#d2e872;--side:clamp(260px,19vw,480px);--gap:12px;--rad:10px}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.4 "Hanken Grotesk",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.lab{font-size:14px;color:var(--mute);margin-right:1.1em;position:relative;top:-.35em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);padding:20px 20px 22px;display:flex;flex-direction:column;gap:30px;z-index:2;overflow-y:auto}
+.side h1{margin:0;font-size:33px;font-weight:400;line-height:1;letter-spacing:-.01em}
+.side h1 a{text-decoration:none;color:var(--soft)}
+.side h1 a:hover{color:var(--ink)}
+.intro{margin:28px 0 0;font-size:clamp(15px,1.12vw,19px);line-height:1.25;color:var(--soft);max-width:22em}
+.intro+.intro{margin-top:14px}
+.more{display:inline-block;margin-top:8px;padding:8px 0;font-size:19px;text-decoration:none}
+.more:hover,.more[aria-current=page]{color:var(--acc)}
+.drawer{display:contents}
+.filters{display:flex;flex-wrap:wrap;column-gap:20px}
+.filters button{background:none;border:0;padding:12px 0;min-height:44px;color:var(--soft);font:inherit;font-size:14px;cursor:pointer}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed=true]{color:var(--acc)}
+.contact{margin:auto 0 0;padding:0;list-style:none;display:grid;gap:2px;font-size:clamp(15px,1.12vw,19px);color:var(--soft);overflow-wrap:anywhere}
+.contact a{text-decoration:none;white-space:nowrap}
+.contact a:hover{color:var(--acc)}
+.copy{margin:0;font-size:clamp(15px,1.12vw,19px);color:var(--soft)}
+.tog{display:none}
+</style>
+<aside class="side" id="side">
+  <h1><a href="#work" id="s-name">Michael Chan</a></h1>
+  <button class="tog" id="tog" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Show filters and contact">+</button>
+  <div>
+    <p class="intro" id="s-intro">I’m currently the Design Director at Hightouch, where I help bring our story to life through a deep love for craft and attention to detail. Based in Petaluma, CA.</p>
+    <a class="more" href="#info" id="more">More Info +</a>
+  </div>
+  <div class="drawer" id="drawer">
+    <nav class="filters" aria-label="Filter work">
+      <button type="button" data-c="" aria-pressed="true">all</button>
+      <button type="button" data-c="work" aria-pressed="false">work</button>
+      <button type="button" data-c="lab" aria-pressed="false">field studies</button>
+    </nav>
+    <ul class="contact">
+      <li><a href="mailto:hellomichaelchan@gmail.com" id="s-email">hellomichaelchan@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/michael-chan-10431a5/" id="s-linkedin">LinkedIn</a></li>
+    </ul>
+    <p class="copy" id="s-copy">© 2026</p>
+  </div>
+</aside>
+
+<style>
+main{margin-left:var(--side);padding:20px 20px 48px 0;opacity:0;transition:opacity .5s ease}
+main.in{opacity:1}
+.ph{position:relative;display:block;width:100%;overflow:hidden;border-radius:var(--rad);background:#1c1c1c;contain:paint}
+.ph svg,.ph iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+.real{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.art{position:absolute;inset:0;opacity:0;transition:opacity .2s}
+.ph.missing .art{opacity:1}
+.real.on{opacity:1}
+.tag{position:absolute;top:10px;right:10px;padding:3px 10px;border-radius:99px;background:rgba(17,17,17,.62);color:#f1f0ec;font-size:13px;white-space:nowrap}
+.play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(17,17,17,.62);display:grid;place-items:center}
+.play::after{content:"";margin-left:6px;border-left:20px solid #f1f0ec;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.grid{display:flex;gap:var(--gap);align-items:flex-start}
+.gcol{flex:1;display:grid;gap:var(--gap)}
+.card{display:block;position:relative;border-radius:var(--rad);text-decoration:none;transition:opacity .35s}
+.card svg{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.card:hover svg,.card:hover .real{transform:scale(1.035)}
+.cap{position:absolute;left:12px;bottom:12px;display:flex;gap:10px;align-items:baseline;padding:6px 13px;border-radius:99px;background:rgba(17,17,17,.72);font-size:15px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.cap span{color:var(--mute);font-size:13px}
+.card:hover .cap,.card:focus-visible .cap{opacity:1;transform:none}
+@media (hover:none){.cap{opacity:1;transform:none}}
+.card.off{opacity:.12}
+.foot{display:none}
+</style>
+<main id="main"></main>
+
+<style>
+.hero{margin-bottom:14px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"title ." "team text";gap:28px 24px;margin:0 0 56px;align-items:start}
+.head h2{grid-area:title;margin:0;font-size:32px;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.desc{grid-area:text;margin:0;font-size:20px;line-height:1.3;color:var(--soft);max-width:36em}
+.desc p{margin:0}
+.desc p+p{margin-top:.8em}
+.live{display:inline-block;margin-top:.8em;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.live:hover{color:var(--acc)}
+.media{display:grid;gap:var(--gap)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
+.track{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--rad)}
+.track::-webkit-scrollbar{display:none}
+.track>.ph{flex:0 0 72%;scroll-snap-align:start}
+.gnav{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--mute)}
+.gnav output{margin-right:auto;font-variant-numeric:tabular-nums}
+.gnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:18px;cursor:pointer}
+.gnav button:hover{border-color:var(--acc);color:var(--acc)}
+.team{grid-area:team}
+.sub{grid-area:team;margin:0;font-size:15px;color:var(--mute)}
+.sub.lc{text-transform:lowercase}
+.head.lab{grid-template-areas:"title text" "team text";grid-template-rows:auto 1fr;row-gap:14px;padding-top:20px}
+.team ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:15px}
+.team li span{color:var(--mute)}
+.team .lab{top:0}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-top:72px;padding-top:12px;border-top:1px solid var(--line);text-decoration:none}
+.next b{font-weight:400;font-size:clamp(34px,3vw,44px);line-height:1.05;letter-spacing:-.02em}
+.next span{color:var(--mute);font-size:19px}
+.next:hover b{color:var(--acc)}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;margin-bottom:44px;align-items:start}
+.about p{margin:0;font-size:clamp(20px,2.2vw,40px);line-height:1.12;letter-spacing:-.015em;color:var(--mute)}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 24px;padding:12px 0 40px;border-top:1px solid var(--line);font-size:19px;line-height:1.25}
+.row h3{margin:0;font-size:14px;font-weight:400;color:var(--mute)}
+.row ul{list-style:none;margin:0;padding:0}
+.cols2{columns:2;column-gap:24px}
+.row a,.foot a{text-decoration:none}
+.row a:hover,.foot a:hover{color:var(--acc)}
+@media (max-width:820px){
+.side{position:relative;width:auto;padding:16px 16px 8px;gap:0;overflow:visible}
+.side h1{padding-right:56px}
+.tog{display:grid;place-items:center;position:absolute;top:4px;right:6px;width:44px;height:44px;background:none;border:0;color:var(--ink);font:inherit;font-size:32px;font-weight:300;cursor:pointer;transition:transform .3s}
+.side.open .tog{transform:rotate(45deg)}
+.intro{margin-top:18px;font-size:17px;max-width:30em}
+.contact,.copy{font-size:17px}
+.drawer{display:none}
+.side.open .drawer{display:flex;flex-direction:column;gap:12px;padding:4px 0 10px}
+main{margin:0;padding:12px 16px 32px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin-top:48px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+}
+@media (max-width:600px){
+.about,.row,.pair{grid-template-columns:minmax(0,1fr)}
+.head{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "text" "team";grid-template-rows:auto;gap:18px}
+.head.lab{grid-template-areas:"title" "team" "text";grid-template-rows:auto;row-gap:10px}
+.head.lab .desc{margin-top:8px}
+.desc{font-size:18px}
+.row{font-size:17px}
+.track>.ph{flex-basis:86%}
+.cols2{columns:1}
+}
+</style>
+
+<script src="content.js"></script>
+<script>
+{
+/* All words, links and project settings live in content.js. */
+const byId=id=>document.getElementById(id);
+byId('s-name').textContent=SITE.name;
+byId('s-intro').textContent=SITE.intro;
+byId('s-email').textContent=SITE.email;byId('s-email').href='mailto:'+SITE.email;
+byId('s-linkedin').href=SITE.linkedin;
+byId('s-copy').textContent='© '+SITE.year;
+const paras=t=>String(t).split(/\n\s*\n/).map(x=>`<p>${x.trim()}</p>`).join('');
+
+P.forEach((p,i)=>p.i=i);
+const main=document.getElementById('main'),side=document.getElementById('side'),tog=document.getElementById('tog'),more=document.getElementById('more');
+const fb=[...document.querySelectorAll('.filters button')];
+const mq=matchMedia('(max-width:600px)');
+const num=r=>{const [a,b]=r.split('/');return a/b};
+const rand=s=>()=>(s=s*16807%2147483647)/2147483647;
+const f=x=>x.toFixed(1);
+
+const art=(p,r,k)=>{
+  const W=800,H=Math.round(W/num(r)),m=Math.min(W,H),M=Math.max(W,H),R=rand((p.i+1)*1013+k*97);
+  const [bg,ink,alt]=k%2&&p.pal2?p.pal2:p.pal;
+  let g='';
+  if(p.motif==='petals'){
+    const bx=W*.46,by=H*.5+m*.3;
+    for(let i=0;i<7;i++){const s=m*(.3+R()*.14);g+=`<path d="M0 0Q${f(s*.5)} ${f(-s*.4)} ${f(s)} 0Q${f(s*.5)} ${f(s*.4)} 0 0Z" fill="${i===2?alt:ink}" transform="translate(${f(bx)} ${f(by)}) rotate(${-160+i*23})"/>`}
+    g+=`<circle cx="${f(bx+m*.22)}" cy="${f(by-m*.46)}" r="${f(m*.08)}" fill="${alt}"/>`;
+  }else if(p.motif==='dashes'){
+    const n=Math.round(W*H/2200),sw=f(m/170);
+    for(let i=0;i<n;i++){const x=R()*W,y=H*.5+Math.sin(x/W*6.283+k)*H*.2+(R()-.5)*H*.34*(.4+R()),l=m*(.012+R()*.03);g+=`<line x1="${f(x)}" y1="${f(y)}" x2="${f(x+l)}" y2="${f(y-l*.35)}" stroke="${R()>.88?alt:ink}" stroke-width="${sw}" stroke-linecap="round"/>`}
+  }else if(p.motif==='rings'){
+    const cx=W*.56,cy=H*.5,st=m*.034;
+    for(let j=1;j<30;j++)g+=`<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(j*st)}" fill="none" stroke="${j%6?ink:alt}" stroke-width="${f(j%6?m/300:m/110)}" opacity="${f(1-j/34)}"/>`;
+    for(let i=0;i<10;i++){const a=R()*6.283,rr=(4+Math.floor(R()*22))*st;g+=`<circle cx="${f(cx+Math.cos(a)*rr)}" cy="${f(cy+Math.sin(a)*rr)}" r="${f(m/70)}" fill="${alt}"/>`}
+    g+=`<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(st*2.2)}" fill="${ink}"/>`;
+  }else if(p.motif==='waves'){
+    const n=16;
+    for(let j=0;j<n;j++){const y=H*(j+.5)/n;let d=`M-20 ${f(y)}`;for(let x=0;x<=W+20;x+=16)d+=`L${x} ${f(y+Math.sin(x/(W/5)+j*.55+k)*H*.028)}`;g+=`<path d="${d}" fill="none" stroke="${j%5===2?alt:ink}" stroke-width="${f(H/n*.42)}" stroke-linecap="round"/>`}
+  }else if(p.motif==='halftone'){
+    const s=M/30,ox=W*(.3+R()*.2),oy=H*(.55+R()*.15),D=Math.hypot(W,H);
+    for(let y=s/2;y<H;y+=s)for(let x=s/2;x<W;x+=s){const rr=s*.5*(1-Math.hypot(x-ox,y-oy)/D*1.7);if(rr>.8)g+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(rr)}" fill="${ink}"/>`}
+    g+=`<circle cx="${f(W*.74)}" cy="${f(H*.28)}" r="${f(m*.11)}" fill="${alt}"/>`;
+  }else if(p.motif==='bars'){
+    const n=22,bw=W/n,base=H*.86,hi=Math.floor(R()*n);
+    for(let i=0;i<n;i++){const hh=H*(.12+R()*.6);g+=`<rect x="${f(i*bw+bw*.2)}" y="${f(base-hh)}" width="${f(bw*.6)}" height="${f(hh)}" rx="${f(bw*.3)}" fill="${i===hi?alt:ink}"/>`}
+    g+=`<rect x="0" y="${f(base+H*.025)}" width="${W}" height="${f(m/200)}" fill="${ink}" opacity=".5"/>`;
+  }else{
+    const s=M/9,h=s/2,sw=f(s*.16);
+    for(let y=0;y<H;y+=s)for(let x=0;x<W;x+=s){
+      const d=R()>.5?`M${f(x+h)} ${f(y)}A${f(h)} ${f(h)} 0 0 1 ${f(x)} ${f(y+h)}M${f(x+s)} ${f(y+h)}A${f(h)} ${f(h)} 0 0 0 ${f(x+h)} ${f(y+s)}`:`M${f(x+h)} ${f(y)}A${f(h)} ${f(h)} 0 0 0 ${f(x+s)} ${f(y+h)}M${f(x)} ${f(y+h)}A${f(h)} ${f(h)} 0 0 1 ${f(x+h)} ${f(y+s)}`;
+      g+=`<path d="${d}" fill="none" stroke="${R()>.9?alt:ink}" stroke-width="${sw}" stroke-linecap="round"/>`;
+    }
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="${W}" height="${H}" fill="${bg}"/>${g}</svg>`;
+};
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const media=(p,t,r,k,file)=>{
+  const dir=`images/${p.slug}/`;
+  const vid=f=>`<video class="real" src="${dir}${f}" muted loop playsinline${still?'':' autoplay'} preload="auto" aria-hidden="true"></video>`;
+  const eager=file==='hero.jpg'||file==='cover.jpg';   /* top-of-page images load first */
+  const real=t==='video'?vid(file):`<img class="real" src="${dir}${file}" alt="${p.title}" loading="${eager?'eager':'lazy'}"${eager?' fetchpriority="high"':''}>${still?'':vid(file.replace(/\.jpg$/,'.mp4'))}`;
+  /* the placeholder art stays hidden and only appears if no file with this name exists */
+  return `<div class="ph" style="aspect-ratio:${r}"><div class="art">${art(p,r,k)}<span class="tag">${file} · ${r.replace('/',':')}</span>${t==='video'?'<span class="play"></span>':''}</div>${real}</div>`;
+};
+const bindReal=()=>main.querySelectorAll('.real').forEach(el=>{
+  const on=()=>el.classList.add('on');
+  const off=()=>{const ph=el.parentElement;el.remove();if(ph&&!ph.querySelector('.real'))ph.classList.add('missing')};
+  if(el.tagName==='IMG'){if(el.complete){el.naturalWidth?on():off()}else{el.addEventListener('load',on);el.addEventListener('error',off)}}
+  else{el.addEventListener('loadeddata',()=>{on();if(!still)el.play().catch(()=>{})});el.addEventListener('error',off);vio.observe(el)}
+});
+/* videos only play while on screen */
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(!v.isConnected||still)return;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}));
+
+const foot=`<footer class="foot"><span>© ${SITE.year} ${SITE.name}</span><span>${SITE.email}</span><a href="${SITE.linkedin}">LinkedIn</a></footer>`;
+
+const CAT={work:'work',lab:'field studies'};   /* how each category is named on the page */
+const card=p=>`<a class="card" href="#${p.slug}" data-c="${p.cat}" aria-label="${p.title}, ${CAT[p.cat]||p.cat}">${media(p,'image',p.ratio,0,'cover.jpg')}<span class="cap">${p.title}<span>${CAT[p.cat]||p.cat}</span></span></a>`;
+
+const home=()=>{
+  let cols;
+  if(mq.matches)cols=[P.map(card)];
+  else{cols=[[],[]];const h=[0,0];P.forEach(p=>{const i=h[0]<=h[1]?0:1;cols[i].push(card(p));h[i]+=1/num(p.ratio)})}
+  return `<div class="grid">${cols.map(c=>`<div class="gcol">${c.join('')}</div>`).join('')}</div>${foot}`;
+};
+
+const view=p=>{
+  const n=P[(p.i+1)%P.length];let k=1,im=1;
+  const blocks=(p.media||LAYOUTS[p.layout]).map(([t,r,names])=>{
+    if(t==='pair')return `<div class="pair">${media(p,'image',r,k++,names?names[0]:`image-${im++}.jpg`)}${media(p,'image',r,k++,names?names[1]:`image-${im++}.jpg`)}</div>`;
+    if(t==='gallery'){
+      const n=typeof names==='number'?names:5;   /* ['gallery','4/3',4] makes a 4-slide gallery */
+      const s=Array.from({length:n},(_,j)=>media(p,'image',r,k++,`slide-${j+1}.jpg`));
+      return `<div class="gal"><div class="track" tabindex="0" aria-label="${p.title} gallery, use arrow keys">${s.join('')}</div><div class="gnav"><output>1 / ${n}</output><button type="button" data-d="-1" aria-label="Previous slide">←</button><button type="button" data-d="1" aria-label="Next slide">→</button></div></div>`;
+    }
+    return t==='video'?media(p,'video',r,k++,'video.mp4'):media(p,'image',r,k++,typeof names==='string'?names:`image-${im++}.jpg`);
+  }).join('');
+  return `<article>
+    <div class="hero">${media(p,'image','16/9',0,'hero.jpg')}</div>
+    <div class="head lab"><h2>${p.title}</h2>${p.cat==='lab'||p.subtitle?`<p class="sub${p.cat==='lab'?' lc':''}">${p.subtitle||'series name / 00'}</p>`:`<div class="team"><ul>${(p.credits||CREDITS).map(([a,b])=>`<li><span>${a}</span> – ${b}</li>`).join('')}</ul></div>`}<div class="desc">${paras(p.description||TXT.description)}${p.live?`<a class="live" href="${p.live}" target="_blank" rel="noopener">${p.liveText||'See it live'}</a>`:''}</div></div>
+    <div class="media">${blocks}</div>
+    <a class="next" href="#${n.slug}"><b>Next →</b><span>${n.title}</span></a>
+    ${foot}</article>`;
+};
+
+const info=()=>`<article>
+  <div class="about">${media({i:9,slug:'about',title:'Portrait',motif:'halftone',pal:['#262624','#d2e872','#f1f0ec']},'image','1/1',0,'portrait.jpg')}
+    <div>${paras(SITE.about)}</div></div>
+  <section class="row"><h3>${SITE.placesTitle}</h3><ul class="cols2">${PLACES.map(c=>`<li>${c}</li>`).join('')}</ul></section>
+  <section class="row"><h3>${SITE.partnersTitle}</h3><ul class="cols2">${PARTNERS.map(c=>`<li>${c}</li>`).join('')}</ul></section>
+  ${foot}</article>`;
+
+let cat=null;
+const applyCat=()=>{
+  fb.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===(cat||''))));
+  main.querySelectorAll('.card').forEach(c=>c.classList.toggle('off',!!cat&&c.dataset.c!==cat));
+};
+
+const bindGal=()=>main.querySelectorAll('.gal').forEach(g=>{
+  const t=g.querySelector('.track'),o=g.querySelector('output'),sl=[...t.children];
+  const step=()=>sl[0].offsetWidth+12;
+  const go=d=>t.scrollBy({left:d*step(),behavior:'smooth'});
+  g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)));
+  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+  t.addEventListener('scroll',()=>{const end=t.scrollLeft>=t.scrollWidth-t.clientWidth-2;o.textContent=(end?sl.length:Math.min(sl.length,Math.round(t.scrollLeft/step())+1))+' / '+sl.length},{passive:true});
+});
+
+const route=()=>{
+  const h=location.hash.slice(1),p=P.find(x=>x.slug===h),isInfo=h==='info';
+  main.classList.remove('in');
+  main.innerHTML=isInfo?info():p?view(p):home();
+  more.textContent=isInfo?'Close −':'More Info +';
+  more.setAttribute('href',isInfo?'#work':'#info');
+  more.setAttribute('aria-current',isInfo?'page':'false');
+  document.title=p?p.title+' · '+SITE.name:isInfo?'Info · '+SITE.name:SITE.name;
+  applyCat();bindGal();bindReal();
+  side.classList.remove('open');tog.setAttribute('aria-expanded','false');
+  scrollTo(0,0);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>main.classList.add('in')));
+};
+
+fb.forEach(b=>b.addEventListener('click',()=>{
+  cat=b.dataset.c||null;
+  const h=location.hash.slice(1);
+  if(h&&h!=='work')location.hash='work';else applyCat();
+}));
+tog.addEventListener('click',()=>{const o=side.classList.toggle('open');tog.setAttribute('aria-expanded',String(o))});
+mq.addEventListener('change',()=>{const h=location.hash.slice(1);if(!h||h==='work'){main.innerHTML=home();applyCat();bindReal()}});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
