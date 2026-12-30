@@ -34,7 +34,7 @@ const SITE = {
   intro: `I’m currently the Design Director at Hightouch, where I help bring our story to life through a deep love for craft and attention to detail. Based in Petaluma, CA.`,
   email: `hellomichaelchan@gmail.com`,
   linkedin: `https://www.linkedin.com/in/michael-chan-10431a5/`,
-  year: `2026`,
+  year: `2027`,
   about: `I’m a design leader, sheep farmer, cactus grower, and mid-century furniture enthusiast. I love uncovering the stories behind brands, objects, and ideas. To me, great design starts with purpose and comes to life through a good story. And who doesn’t love a good story?`,
   placesTitle: `where i've been`,
   partnersTitle: `studio partners`
