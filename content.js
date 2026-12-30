@@ -173,6 +173,40 @@ The result is HAYWIRE, a playful arcade game where you guide a sheep through the
     motif: `arcs`,
     pal: [`#0f3a3e`, `#d2e872`, `#ecb6c4`],
     pal2: [`#d2e872`, `#0f3a3e`, `#ecb6c4`]
+  },
+  {
+    slug: `project-eight`,
+    title: `Beyond 2022`,
+    cat: `work`,
+    credits: [
+      [`My role`, `Creative Lead`],
+      [`Senior Designer`, `Susannah Franklin`],
+      [`Agency Partners`, `Leftchannel, Red Rider Creative`]
+    ],
+    description: `Beyond is ThoughtSpot’s annual user conference. It is the biggest marketing event for the company with thousands of customers, prospects, and partners in attendance. The 2022 event took place over the course of three days at Wynn, Las Vegas.
+
+As the creative lead, I worked with the CMO and SVP of corporate marketing to define the theme and vision for the event. I led a team of designers, freelancers, design agencies, and production companies to create and produce all design deliverables for the conference.`,
+    ratio: `1/1`,
+    media: [[`image`, `16/9`], [`image`, `16/9`], [`image`, `16/9`], [`image`, `16/9`], [`image`, `16/9`], [`image`, `16/9`], [`image`, `16/9`], [`image`, `16/9`], [`image`, `16/9`]],
+    motif: `rings`,
+    pal: [`#2b3a67`, `#efe8dc`, `#b22425`],
+    pal2: [`#efe8dc`, `#2b3a67`, `#b22425`]
+  },
+  {
+    slug: `project-nine`,
+    title: `The Great Sheep Escape`,
+    cat: `lab`,
+    subtitle: `field studies / 04`,
+    description: `The Great Sheep Escape is a game inspired by the arcade cabinets in the little gift shops my grandma used to take me to after school.
+
+Few things on the farm fill me with more dread than backing up a livestock trailer. Getting it lined up can take a dozen tries, all while keeping the sheep from making a break for it, so it felt like the perfect premise for a game. Each level challenges you to back the trailer up to the pen before the sheep run wild.`,
+    live: `https://great-sheep-escape.vercel.app/`,
+    liveText: `Play the game`,
+    ratio: `4/3`,
+    media: [[`video`, `16/9`]],
+    motif: `dashes`,
+    pal: [`#6e4a2e`, `#f2ead8`, `#8fa7c4`],
+    pal2: [`#f2ead8`, `#6e4a2e`, `#8fa7c4`]
   }
 ];
 
